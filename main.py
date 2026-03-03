@@ -1,5 +1,5 @@
 """
-Credit Risk Scoring System — Main Pipeline
+Credit Risk Scoring System - Main Pipeline
 ============================================
 Orchestrates the full ML pipeline from data generation to model deployment.
 
@@ -34,9 +34,9 @@ def separator(title: str):
 
 def main():
     # ================================================================
-    # STEP 1 — Generate Dataset
+    # STEP 1 - Generate Dataset
     # ================================================================
-    separator("STEP 1 — Dataset Generation")
+    separator("STEP 1 - Dataset Generation")
     df = generate_credit_dataset(n_samples=25_000, seed=42)
     save_dataset(df, "data/raw/credit_risk.csv")
     print(f"\nDataset shape: {df.shape}")
@@ -44,9 +44,9 @@ def main():
     print(f"Features:      {list(df.columns[:-1])}")
 
     # ================================================================
-    # STEP 2 — Data Preparation
+    # STEP 2 - Data Preparation
     # ================================================================
-    separator("STEP 2 — Data Preparation")
+    separator("STEP 2 - Data Preparation")
     preparator = DataPreparator(test_size=0.2, seed=42)
     X_train, X_test, y_train, y_test, feature_names = preparator.prepare(df)
 
@@ -56,9 +56,9 @@ def main():
     print(f"\n[pipeline] Feature names: {feature_names}")
 
     # ================================================================
-    # STEP 3 — Baseline Model (Logistic Regression)
+    # STEP 3 - Baseline Model (Logistic Regression)
     # ================================================================
-    separator("STEP 3 — Baseline Model: Logistic Regression")
+    separator("STEP 3 - Baseline Model: Logistic Regression")
     baseline = BaselineModel(class_weight="balanced", C=1.0)
     baseline.train(X_train, y_train)
     baseline_metrics = baseline.evaluate(X_test, y_test)
@@ -66,9 +66,9 @@ def main():
     baseline.save("models/baseline_logistic.joblib")
 
     # ================================================================
-    # STEP 4 — Advanced Model (XGBoost)
+    # STEP 4 - Advanced Model (XGBoost)
     # ================================================================
-    separator("STEP 4 — Advanced Model: XGBoost")
+    separator("STEP 4 - Advanced Model: XGBoost")
     advanced = AdvancedModel(seed=42)
     advanced.train(X_train, y_train, X_val=X_test, y_val=y_test)
     advanced_metrics = advanced.evaluate(X_test, y_test)
@@ -105,9 +105,9 @@ def main():
     viz.plot_calibration_comparison(y_test.values, y_prob_base, y_prob_adv)
 
     # ================================================================
-    # STEP 5 — Threshold Optimization
+    # STEP 5 - Threshold Optimization
     # ================================================================
-    separator("STEP 5 — Threshold Optimization")
+    separator("STEP 5 - Threshold Optimization")
 
     # Use the best model (XGBoost) for threshold optimization
     optimizer = ThresholdOptimizer(
@@ -130,9 +130,9 @@ def main():
     advanced.evaluate(X_test, y_test, threshold=optimal_threshold)
 
     # ================================================================
-    # STEP 6 — Portfolio Simulation
+    # STEP 6 - Portfolio Simulation
     # ================================================================
-    separator("STEP 6 — Portfolio Simulation ($10M Portfolio)")
+    separator("STEP 6 - Portfolio Simulation ($10M Portfolio)")
 
     simulator = PortfolioSimulator(
         portfolio_size=10_000_000,
@@ -163,9 +163,9 @@ def main():
     print(f"  {'VaR 99%':<30s} ${base_results['var_99']:>13,.0f} ${stress_results['stressed_var_99']:>13,.0f}")
 
     # ================================================================
-    # STEP 7 — Model Explainability (SHAP)
+    # STEP 7 - Model Explainability (SHAP)
     # ================================================================
-    separator("STEP 7 — Model Explainability (SHAP)")
+    separator("STEP 7 - Model Explainability (SHAP)")
 
     explainer = ModelExplainer(
         model=advanced.model,
@@ -201,20 +201,20 @@ def main():
     separator("PIPELINE COMPLETE")
     print("""
   Artifacts Generated:
-  ├── data/raw/credit_risk.csv          — Synthetic dataset (25,000 records)
+  ├── data/raw/credit_risk.csv          - Synthetic dataset (25,000 records)
   ├── models/
-  │   ├── baseline_logistic.joblib      — Logistic Regression model
-  │   ├── advanced_xgboost.joblib       — XGBoost model
-  │   ├── preparator.joblib             — Data preparation pipeline
-  │   └── optimal_threshold.joblib      — Optimized decision threshold
+  │   ├── baseline_logistic.joblib      - Logistic Regression model
+  │   ├── advanced_xgboost.joblib       - XGBoost model
+  │   ├── preparator.joblib             - Data preparation pipeline
+  │   └── optimal_threshold.joblib      - Optimized decision threshold
   └── outputs/
-      ├── roc_comparison.png            — ROC curve comparison
-      ├── pr_comparison.png             — Precision-Recall curve
-      ├── calibration_comparison.png    — Calibration curves
-      ├── threshold_profit.png          — Threshold optimization plot
-      ├── probability_distribution.png  — Score distributions
-      ├── shap_summary.png             — SHAP beeswarm plot
-      └── shap_importance_bar.png      — SHAP feature importance
+      ├── roc_comparison.png            - ROC curve comparison
+      ├── pr_comparison.png             - Precision-Recall curve
+      ├── calibration_comparison.png    - Calibration curves
+      ├── threshold_profit.png          - Threshold optimization plot
+      ├── probability_distribution.png  - Score distributions
+      ├── shap_summary.png             - SHAP beeswarm plot
+      └── shap_importance_bar.png      - SHAP feature importance
 
   To start the API server:
     uvicorn src.api:app --reload --port 8000

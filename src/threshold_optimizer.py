@@ -1,5 +1,5 @@
 """
-STEP 5 — Threshold Optimization
+STEP 5 - Threshold Optimization
 =================================
 In production credit scoring, the default probability threshold that separates
 "approve" from "reject" is a **business decision**, not a statistical one.
@@ -55,7 +55,7 @@ class ThresholdOptimizer:
         ----------
         profit_per_good_loan : float
             Average net interest income earned from a performing loan over
-            its lifetime. Typical range: $1,500–$3,000 for unsecured consumer.
+            its lifetime. Typical range: $1,500-$3,000 for unsecured consumer.
         loss_per_default : float
             Average loss-given-default. Includes outstanding principal minus
             recovery. LGD on unsecured consumer ≈ 70-85% of balance.

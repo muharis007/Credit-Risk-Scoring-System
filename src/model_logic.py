@@ -1,5 +1,5 @@
 """
-Model Logic — Borrower-Level Prediction Engine
+Model Logic: Borrower-Level Prediction Engine
 ================================================
 Encapsulates the trained XGBoost model and preparator into a clean inference
 API.  Every public method returns plain-Python types (no numpy/pandas) so the
@@ -8,8 +8,8 @@ outputs can be serialised directly to JSON by FastAPI.
 Risk-Tier Thresholds  (economically motivated)
 -----------------------------------------------
   <  5 %  → LOW         Typical prime consumer; expected loss < profit margin.
-  5–15 %  → MODERATE    Near-prime; still profitable at scale but needs monitoring.
-  15–30 % → HIGH        Subprime territory; marginal profitability, high provisioning.
+  5 to 15 %  → MODERATE    Near-prime; still profitable at scale but needs monitoring.
+  15 to 30 % → HIGH        Subprime territory; marginal profitability, high provisioning.
   > 30 %  → VERY HIGH   Deep subprime / distressed; likely unprofitable even with
                          risk-based pricing.  Regulatory scrutiny is elevated here.
 """
@@ -68,13 +68,13 @@ def predict_borrower(data: dict) -> Dict:
     Returns
     -------
     dict  with keys:
-        probability  – float  P(default)
-        decision     – str    APPROVE | REJECT
-        risk_tier    – str    LOW | MODERATE | HIGH | VERY_HIGH
-        risk_factors – list[str]  human-readable warnings
+        probability  - float  P(default)
+        decision     - str    APPROVE | REJECT
+        risk_tier    - str    LOW | MODERATE | HIGH | VERY_HIGH
+        risk_factors - list[str]  human-readable warnings
     """
     if not is_ready():
-        raise RuntimeError("Model not loaded — call model_logic.init() first.")
+        raise RuntimeError("Model not loaded. Call model_logic.init() first.")
 
     X = _PREPARATOR.transform_single(data)
     prob = float(_MODEL.predict_proba(X)[:, 1][0])
@@ -228,11 +228,11 @@ def _risk_factors(data: dict) -> List[str]:
     elif dti > 25:
         factors.append("Elevated debt-to-income ratio")
     if loan > 5 * income:
-        factors.append("Loan exceeds 5× annual income — high leverage")
+        factors.append("Loan exceeds 5× annual income: high leverage")
     elif loan > 3 * income:
         factors.append("Loan-to-income ratio is elevated")
     if emp is not None and emp < 1:
-        factors.append("Employment < 1 year — income instability risk")
+        factors.append("Employment < 1 year: income instability risk")
     if rate > 18:
         factors.append("High interest rate (elevated risk pricing)")
     if revol is not None and revol > 60:

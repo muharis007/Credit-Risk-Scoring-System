@@ -1,5 +1,5 @@
 """
-Stress Testing — Scenario Analysis Engine
+Stress Testing: Scenario Analysis Engine
 ===========================================
 Wraps the existing PortfolioSimulator with an ergonomic API for the
 interactive dashboard.  Adds base-vs-stressed comparison, multi-scenario
@@ -196,7 +196,7 @@ def stress_sweep(
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# Internal helpers — normalise PortfolioSimulator output dicts
+# Internal helpers: normalise PortfolioSimulator output dicts
 # ═══════════════════════════════════════════════════════════════════════
 
 def _clean(raw: Dict) -> Dict:

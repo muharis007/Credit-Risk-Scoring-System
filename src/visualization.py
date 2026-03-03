@@ -49,7 +49,7 @@ def plot_roc_comparison(
     ax.plot([0, 1], [0, 1], "k--", lw=1, alpha=0.5, label="Random (AUC=0.500)")
     ax.set_xlabel("False Positive Rate")
     ax.set_ylabel("True Positive Rate")
-    ax.set_title("ROC Curve — Model Comparison")
+    ax.set_title("ROC Curve: Model Comparison")
     ax.legend(loc="lower right")
     save(fig, path)
 
@@ -68,7 +68,7 @@ def plot_pr_comparison(
             label=f"XGBoost (AP={ap_adv:.3f})")
     ax.set_xlabel("Recall")
     ax.set_ylabel("Precision")
-    ax.set_title("Precision-Recall Curve — Model Comparison")
+    ax.set_title("Precision-Recall Curve: Model Comparison")
     ax.legend(loc="upper right")
     save(fig, path)
 
@@ -91,7 +91,7 @@ def plot_calibration_comparison(
     ax.plot([0, 1], [0, 1], "k--", lw=1, alpha=0.5, label="Perfect calibration")
     ax.set_xlabel("Mean Predicted Probability")
     ax.set_ylabel("Fraction of Positives")
-    ax.set_title("Calibration Curve — Model Comparison")
+    ax.set_title("Calibration Curve: Model Comparison")
     ax.legend(loc="lower right")
     save(fig, path)
 
@@ -112,7 +112,7 @@ def plot_threshold_profit(
     ax1.set_xlabel("Threshold (P(default) cutoff)")
     ax1.set_ylabel("Net Profit ($)")
     ax1.legend(loc="upper left")
-    ax1.set_title("Threshold Optimization — Net Profit vs. Approval Cutoff")
+    ax1.set_title("Threshold Optimization: Net Profit vs. Approval Cutoff")
 
     ax2 = ax1.twinx()
     ax2.plot(sim_df["threshold"], sim_df["default_rate_approved"],

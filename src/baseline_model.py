@@ -1,5 +1,5 @@
 """
-STEP 3 — Baseline Model: Logistic Regression
+STEP 3 - Baseline Model: Logistic Regression
 ==============================================
 Why Logistic Regression Is Widely Used in Credit Scoring
 --------------------------------------------------------
@@ -9,7 +9,7 @@ Why Logistic Regression Is Widely Used in Credit Scoring
 
 2. **Odds-ratio interpretation**: Each coefficient β represents the change in
    log-odds of default per unit increase in the feature. exp(β) gives the
-   *multiplicative change in odds* — a language risk managers understand.
+   *multiplicative change in odds*, a language risk managers understand.
 
 3. **Monotonicity**: Coefficients enforce a monotonic relationship between each
    feature and default risk (all else equal), which aligns with credit domain
@@ -24,7 +24,7 @@ Why Logistic Regression Is Widely Used in Credit Scoring
 Why Accuracy Is Misleading in Credit Risk
 -----------------------------------------
 With a 15% default rate, a model that predicts "no default" for everyone achieves
-85% accuracy — yet approves every loan that will default. In lending:
+85% accuracy, yet approves every loan that will default. In lending:
 
 - **A single defaulted loan can wipe out the profit from 5-10 good loans.**
   (If avg. profit per good loan is $2,000 and avg. loss per default is $15,000,
@@ -66,7 +66,7 @@ class BaselineModel:
         ----------
         class_weight : str
             'balanced' auto-adjusts weights inversely proportional to class
-            frequencies — critical for imbalanced credit data.
+            frequencies, critical for imbalanced credit data.
         C : float
             Inverse regularization strength. Smaller → more regularization.
         """
@@ -117,7 +117,7 @@ class BaselineModel:
         }
 
         print("\n" + "=" * 55)
-        print("  BASELINE MODEL — Logistic Regression (threshold={:.2f})".format(threshold))
+        print("  BASELINE MODEL - Logistic Regression (threshold={:.2f})".format(threshold))
         print("=" * 55)
         for k, v in metrics.items():
             print(f"  {k:<18s}: {v:.4f}")

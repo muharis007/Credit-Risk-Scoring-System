@@ -1,5 +1,5 @@
 """
-STEP 1 — Dataset Generation & Feature Engineering
+STEP 1 - Dataset Generation & Feature Engineering
 ===================================================
 Generates a realistic synthetic credit risk dataset modeled after LendingClub data.
 
@@ -69,7 +69,7 @@ def generate_credit_dataset(n_samples: int = 25_000, seed: int = 42) -> pd.DataF
     credit_history_years = rng.normal(loc=12.0, scale=6.0, size=n_samples).clip(1, 45)
     open_accounts = rng.poisson(lam=10, size=n_samples).clip(1, 40)
     total_credit_limit = rng.lognormal(mean=10.5, sigma=0.8, size=n_samples).clip(5_000, 500_000)
-    revol_utilization = rng.beta(a=2, b=5, size=n_samples) * 100  # 0–100%
+    revol_utilization = rng.beta(a=2, b=5, size=n_samples) * 100  # 0-100%
     inquiries_last_6mo = rng.poisson(lam=1.2, size=n_samples).clip(0, 10)
     delinquencies_2yr = rng.poisson(lam=0.3, size=n_samples).clip(0, 8)
     months_since_delinq = np.where(

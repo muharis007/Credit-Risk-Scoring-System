@@ -1,12 +1,12 @@
 """
-STEP 2 — Data Preparation
+STEP 2 - Data Preparation
 ===========================
 Handles missing values, outlier detection, encoding, scaling, and train/test
 splitting with proper stratification.
 
 Why Class Imbalance Matters in Lending
 --------------------------------------
-Credit datasets are inherently imbalanced — typically 2-20% default rate.
+Credit datasets are inherently imbalanced: typically 2-20% default rate.
 
 If we *ignore* imbalance:
   - The model learns to predict "no default" for everyone (high accuracy, useless).
@@ -14,7 +14,7 @@ If we *ignore* imbalance:
   - The bank approves nearly all loans and suffers catastrophic losses.
 
 Mitigation strategies used here:
-  1. Stratified train/test split — preserves class ratio in both sets.
+  1. Stratified train/test split: preserves class ratio in both sets.
   2. Class-weight balancing in model training.
   3. Threshold optimization (Step 5) rather than naïve 0.5 cutoff.
   4. Evaluation via precision-recall and ROC-AUC, not accuracy alone.
@@ -109,17 +109,17 @@ class DataPreparator:
         """
         df = df.copy()
 
-        # Employment length — median imputation
+        # Employment length: median imputation
         if "employment_length" in df.columns:
             median_emp = df["employment_length"].median()
             df["employment_length"] = df["employment_length"].fillna(median_emp)
 
-        # Months since delinquency — 0 with indicator
+        # Months since delinquency: 0 with indicator
         if "months_since_delinq" in df.columns:
             df["has_delinq_history"] = (~df["months_since_delinq"].isna()).astype(int)
             df["months_since_delinq"] = df["months_since_delinq"].fillna(0)
 
-        # Revolving utilization — median
+        # Revolving utilization: median
         if "revol_utilization" in df.columns:
             median_revol = df["revol_utilization"].median()
             df["revol_utilization"] = df["revol_utilization"].fillna(median_revol)
@@ -182,7 +182,7 @@ class DataPreparator:
         # 3) Identify columns
         self._identify_columns(df, target)
 
-        # 4) Outlier detection (informational, not removed — financial data has real extremes)
+        # 4) Outlier detection (informational, not removed. Financial data has real extremes)
         self.detect_outliers(df, self.numeric_cols)
 
         # 5) Stratified train/test split BEFORE encoding/scaling (prevents leakage)

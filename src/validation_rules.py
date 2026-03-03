@@ -1,5 +1,5 @@
 """
-Validation Rules — Input Sanitisation & Financial Guardrails
+Validation Rules: Input Sanitisation & Financial Guardrails
 =============================================================
 Every constraint is financially motivated and documented.  The module is
 completely stateless: each function takes inputs and returns a list of
@@ -7,9 +7,9 @@ warning / error dicts.  Consumers decide what to do with them.
 
 Warning Levels
 --------------
-  "error"   – Value is impossible or would crash the model.  Block submission.
-  "warning" – Value is financially imprudent or unusual.  Allow but flag.
-  "info"    – Contextual observation that adds colour to the result.
+  "error"   - Value is impossible or would crash the model.  Block submission.
+  "warning" - Value is financially imprudent or unusual.  Allow but flag.
+  "info"    - Contextual observation that adds colour to the result.
 """
 
 from __future__ import annotations
@@ -26,13 +26,13 @@ from typing import Dict, List
 #   Loan    : Minimum booking amount $500 (below this servicing cost exceeds
 #             interest).  Max $500 K to stay within consumer lending scope
 #             (above that you enter commercial/mortgage territory).
-#   Rate    : Legal usury caps vary by state (6–36 %).  We allow 0.1–60 %
+#   Rate    : Legal usury caps vary by state (6 to 36 %).  We allow 0.1 to 60 %
 #             for modelling flexibility (some payday-adjacent products).
-#   DTI     : 0 – 200 %.  Above 100 % the borrower already owes more per
-#             month than they earn — possible with existing mortgages.  Above
+#   DTI     : 0 to 200 %.  Above 100 % the borrower already owes more per
+#             month than they earn, possible with existing mortgages.  Above
 #             200 % is data-entry error.
-#   Employment : 0 – 60 years.  0 = just started; 60 = approaching retirement.
-#   Credit history : 0 – 70 years.
+#   Employment : 0 to 60 years.  0 = just started; 60 = approaching retirement.
+#   Credit history : 0 to 70 years.
 
 BORROWER_BOUNDS: Dict[str, Dict] = {
     "annual_income":       {"min": 0,     "max": 10_000_000, "label": "Annual income"},
@@ -91,24 +91,24 @@ def validate_borrower(data: dict) -> List[Dict]:
         # Borrowers above this are outside the QM safe harbour.
         _warn("dti", "High DTI increases probability of default (above QM safe-harbour limit of 45 %).")
     elif dti is not None and dti > 35:
-        _info("dti", "DTI above 35 % — approaching elevated risk zone.")
+        _info("dti", "DTI above 35 %: approaching elevated risk zone.")
 
     if income is not None and loan is not None and income > 0 and loan > 5 * income:
         # A loan > 5× annual income implies >5-year payback at 100 % of income.
         # This is extreme leverage for unsecured consumer credit.
-        _warn("loan_amount", "Loan exceeds 5× annual income — high leverage risk.")
+        _warn("loan_amount", "Loan exceeds 5× annual income: high leverage risk.")
     elif income is not None and loan is not None and income > 0 and loan > 3 * income:
-        _info("loan_amount", "Loan-to-income ratio above 3× — monitor closely.")
+        _info("loan_amount", "Loan-to-income ratio above 3×: monitor closely.")
 
     if emp is not None and emp < 1:
         # < 1 year at current job → unstable income signal.
-        _warn("employment_length", "Employment < 1 year — income instability warning.")
+        _warn("employment_length", "Employment < 1 year: income instability warning.")
 
     if rate is not None and rate > 25:
-        _warn("interest_rate", "Interest rate > 25 % — deep subprime pricing territory.")
+        _warn("interest_rate", "Interest rate > 25 %: deep subprime pricing territory.")
 
     if credit_yrs is not None and credit_yrs < 2:
-        _warn("credit_history_years", "Credit history < 2 years — thin credit file.")
+        _warn("credit_history_years", "Credit history < 2 years: thin credit file.")
 
     return issues
 
@@ -167,13 +167,13 @@ def validate_portfolio(params: dict) -> List[Dict]:
     if threshold is not None and threshold < 0.03:
         # Approving only borrowers with PD < 1-3 % is extremely conservative.
         # Almost no one qualifies → near-zero originations.
-        _warn("threshold", "Extremely conservative — very few loans will be approved.")
+        _warn("threshold", "Extremely conservative: very few loans will be approved.")
 
     if lgd is not None and lgd > 1.0:
-        _err("lgd", "LGD above 100 % is impossible — recovery cannot be negative.")
+        _err("lgd", "LGD above 100 % is impossible: recovery cannot be negative.")
 
     if profit is not None and profit < 0:
-        _warn("profit_per_loan", "Negative profit per loan — irrational assumption (lending at a guaranteed loss).")
+        _warn("profit_per_loan", "Negative profit per loan: irrational assumption (lending at a guaranteed loss).")
 
     if stress is not None and stress > 1.5:
         _warn("stress_multiplier", "Stress > 1.5× approximates a severe downturn (2008-level).")
@@ -195,7 +195,7 @@ def portfolio_guardrails(
     """
     Examine portfolio simulation *results* and return dynamic warnings.
 
-    These are NOT hardcoded outcome checks — they depend on the user's own
+    These are NOT hardcoded outcome checks. They depend on the user's own
     inputs flowing through the simulation engine.
     """
     issues: List[Dict] = []
@@ -209,22 +209,22 @@ def portfolio_guardrails(
     # Risk-exposure: loss > 20 % of capital → imprudent concentration
     if portfolio_size > 0 and base_loss / portfolio_size > 0.20:
         _err(
-            f"Portfolio risk exceeds prudent capital buffer — "
+            f"Portfolio risk exceeds prudent capital buffer: "
             f"expected loss is {base_loss / portfolio_size:.1%} of capital."
         )
     elif portfolio_size > 0 and base_loss / portfolio_size > 0.10:
         _warn(
-            f"Expected loss is {base_loss / portfolio_size:.1%} of capital — monitor closely."
+            f"Expected loss is {base_loss / portfolio_size:.1%} of capital: monitor closely."
         )
 
     # Profitability: base case unprofitable
     if base_profit < 0:
-        _warn("Base-case portfolio is unprofitable — consider tightening the approval cutoff.")
+        _warn("Base-case portfolio is unprofitable: consider tightening the approval cutoff.")
 
     # Stress failure: stressed loss exceeds total income
     if stressed_loss > 0 and stressed_profit < 0 and base_profit >= 0:
         _warn(
-            "Portfolio vulnerable to mild economic downturn — "
+            "Portfolio vulnerable to mild economic downturn: "
             "stressed losses exceed interest income."
         )
 

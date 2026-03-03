@@ -1,6 +1,6 @@
 """
-STEP 4 — Advanced Model: XGBoost
-==================================
+STEP 4 - Advanced Model: XGBoost
+==================================================================
 Gradient-boosted trees that typically outperform logistic regression on
 structured / tabular data.
 
@@ -18,14 +18,14 @@ Interpretability vs Performance Tradeoff
 
 Why Banks Sometimes Prefer Simpler Models
 ------------------------------------------
-1. **Regulatory compliance** — Basel III / SR 11-7 (OCC) require full model
+1. **Regulatory compliance**: Basel III / SR 11-7 (OCC) require full model
    documentation and independent validation. Simpler models are cheaper to
    validate.
-2. **Model Risk Management** — Complex models can overfit to training-period
+2. **Model Risk Management**: Complex models can overfit to training-period
    idiosyncrasies and fail during regime changes (e.g., COVID-19).
-3. **Fair lending audits** — Easier to prove non-discrimination with a linear
+3. **Fair lending audits**: Easier to prove non-discrimination with a linear
    model than with an ensemble of 500 trees.
-4. **Operational risk** — A logistic regression can be implemented in SQL or
+4. **Operational risk**: A logistic regression can be implemented in SQL or
    even a spreadsheet; XGBoost requires a runtime environment.
 
 In practice, many banks use XGBoost as a *challenger model* to benchmark the
@@ -107,7 +107,7 @@ class AdvancedModel:
             fit_params["verbose"] = False
 
         self.model.fit(X_train, y_train, **fit_params)
-        print(f"[advanced] XGBoost trained — {self.params['n_estimators']} trees, "
+        print(f"[advanced] XGBoost trained: {self.params['n_estimators']} trees, "
               f"max_depth={self.params['max_depth']}")
         return self
 
@@ -138,7 +138,7 @@ class AdvancedModel:
         }
 
         print("\n" + "=" * 55)
-        print("  ADVANCED MODEL — XGBoost (threshold={:.2f})".format(threshold))
+        print("  ADVANCED MODEL - XGBoost (threshold={:.2f})".format(threshold))
         print("=" * 55)
         for k, v in metrics.items():
             print(f"  {k:<18s}: {v:.4f}")

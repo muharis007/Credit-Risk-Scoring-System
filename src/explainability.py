@@ -1,5 +1,5 @@
 """
-STEP 7 — Model Explainability (SHAP)
+STEP 7 - Model Explainability (SHAP)
 ======================================
 SHAP (SHapley Additive exPlanations) decomposes each prediction into additive
 feature contributions, providing both global and local interpretability.
@@ -9,7 +9,7 @@ Why Explainability Is Legally Important in Lending
 1. **Equal Credit Opportunity Act (ECOA)** and **Fair Credit Reporting Act (FCRA)**
    require lenders to provide *specific reasons* when denying credit ("adverse
    action notices"). A black-box model that says "denied, probability 73%" is
-   insufficient — the lender must state, e.g., "high debt-to-income ratio" and
+   insufficient. The lender must state, e.g., "high debt-to-income ratio" and
    "recent delinquency history."
 
 2. **EU GDPR Article 22** grants individuals the right to "meaningful
@@ -21,7 +21,7 @@ Why Explainability Is Legally Important in Lending
 Regulatory & Fairness Implications
 -----------------------------------
 - SHAP can reveal if protected-class proxies (e.g., zip code correlating with
-  race) are driving decisions — enabling **disparate impact analysis**.
+  race) are driving decisions, enabling **disparate impact analysis**.
 - Feature importance rankings help auditors verify that the model aligns with
   credit domain knowledge (e.g., delinquency history should rank high).
 - Individual SHAP explanations serve as machine-generated adverse action reasons.
@@ -86,7 +86,7 @@ class ModelExplainer:
         Top features by mean absolute SHAP value.
 
         Mean |SHAP| represents the average impact of a feature on model
-        output magnitude — the most faithful measure of feature importance.
+        output magnitude, the most faithful measure of feature importance.
         """
         if self.shap_values is None:
             raise ValueError("Call compute_shap_values() first.")
@@ -127,7 +127,7 @@ class ModelExplainer:
             "abs_shap": np.abs(sv),
         }).sort_values("abs_shap", ascending=False)
 
-        print(f"\n  Borrower #{idx} — Individual SHAP Explanation")
+        print(f"\n  Borrower #{idx} - Individual SHAP Explanation")
         print("  " + "-" * 65)
         print(f"  {'Feature':<25s} {'Value':>10s} {'SHAP':>10s} {'Direction':>10s}")
         print("  " + "-" * 65)

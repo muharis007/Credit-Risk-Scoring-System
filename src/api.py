@@ -1,5 +1,5 @@
 """
-STEP 8 — Deployment Layer: FastAPI
+STEP 8 - Deployment Layer: FastAPI
 ====================================
 Production-ready API for real-time credit risk prediction.
 

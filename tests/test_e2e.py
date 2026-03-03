@@ -1,5 +1,5 @@
 """
-End-to-End Test — The "Interviewer Stress Test"
+End-to-End Test: The "Interviewer Stress Test"
 =================================================
 Simulates the exact scenario from the specification:
   DTI=90%, Loan=10× income, Stress multiplier=1.4

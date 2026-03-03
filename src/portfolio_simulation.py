@@ -1,5 +1,5 @@
 """
-STEP 6 — Portfolio Simulation
+STEP 6 - Portfolio Simulation
 ===============================
 Simulate a $10 million lending portfolio to estimate real-world financial
 outcomes, risk metrics, and stress-test resilience.
@@ -7,7 +7,7 @@ outcomes, risk metrics, and stress-test resilience.
 Key Concepts
 ------------
 **Model Risk**:
-  The risk that the model itself is wrong — mis-specified features, biased
+  The risk that the model itself is wrong: mis-specified features, biased
   training data, or structural shifts in borrower behavior. We quantify this
   by examining the gap between predicted and realized default rates.
 
@@ -65,7 +65,7 @@ class PortfolioSimulator:
         default_probs : np.ndarray
             Predicted default probabilities for each borrower.
         threshold : float
-            Approval threshold — approve if PD < threshold.
+            Approval threshold: approve if PD < threshold.
         n_simulations : int
             Number of Monte Carlo trials.
 
@@ -203,7 +203,7 @@ class PortfolioSimulator:
     @staticmethod
     def _print_base_results(r: Dict):
         print("\n" + "=" * 65)
-        print("  PORTFOLIO SIMULATION — Base Case")
+        print("  PORTFOLIO SIMULATION - Base Case")
         print("=" * 65)
         print(f"  Portfolio size:          ${r['portfolio_size']:>14,.0f}")
         print(f"  Number of loans:         {r['n_loans']:>14,}")
@@ -227,7 +227,7 @@ class PortfolioSimulator:
     @staticmethod
     def _print_stress_results(r: Dict, multiplier: float):
         print("\n" + "=" * 65)
-        print(f"  STRESS TEST — Economic Downturn (+{(multiplier-1)*100:.0f}% PD Increase)")
+        print(f"  STRESS TEST - Economic Downturn (+{(multiplier-1)*100:.0f}% PD Increase)")
         print("=" * 65)
         print(f"  Stressed default rate:   {r['stressed_default_rate']:>13.2%}")
         print(f"  Stressed credit loss:    ${r['stressed_expected_loss']:>14,.0f}")

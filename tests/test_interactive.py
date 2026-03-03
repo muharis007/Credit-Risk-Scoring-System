@@ -1,5 +1,5 @@
 """
-Unit Tests — validation, threshold logic, stress testing, edge cases
+Unit Tests: validation, threshold logic, stress testing, edge cases
 =====================================================================
 Run with:  python3 -m pytest tests/test_interactive.py -v
 """

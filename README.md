@@ -215,15 +215,15 @@ docker run -p 8000:8000 credit-risk-api
 
 ## Future Improvements
 
-- **Real dataset integration** — Connect to LendingClub or Kaggle datasets for external validation
-- **Reject inference** — Implement techniques (e.g., Heckman correction) to account for selection bias
-- **Model monitoring** — Add data drift detection (PSI, KS-test) and automated retraining triggers
-- **A/B testing framework** — Champion/challenger model comparison in production
-- **Fairness audit** — Disparate impact analysis across demographic proxies
-- **Vintage analysis** — Track cohort performance over time
-- **Dynamic pricing** — Risk-adjusted interest rate recommendations
-- **Ensemble stacking** — Combine logistic regression and XGBoost for calibrated + performant scoring
-- **CI/CD pipeline** — Automated testing, model validation, and deployment via GitHub Actions
+- **Real dataset integration**: Connect to LendingClub or Kaggle datasets for external validation
+- **Reject inference**: Implement techniques (e.g., Heckman correction) to account for selection bias
+- **Model monitoring**: Add data drift detection (PSI, KS-test) and automated retraining triggers
+- **A/B testing framework**: Champion/challenger model comparison in production
+- **Fairness audit**: Disparate impact analysis across demographic proxies
+- **Vintage analysis**: Track cohort performance over time
+- **Dynamic pricing**: Risk-adjusted interest rate recommendations
+- **Ensemble stacking**: Combine logistic regression and XGBoost for calibrated + performant scoring
+- **CI/CD pipeline**: Automated testing, model validation, and deployment via GitHub Actions
 
 ---
 

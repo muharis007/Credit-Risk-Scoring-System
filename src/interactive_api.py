@@ -1,5 +1,5 @@
 """
-Interactive API — Unified server for Credit Risk Scoring System
+Interactive API: Unified server for Credit Risk Scoring System
 ================================================================
 Serves both the static dashboard and the new interactive simulation
 endpoints.  Replaces the two-server setup (FastAPI on 8000 + HTTP on 9000)
@@ -51,7 +51,7 @@ from src.stress_testing import compare_base_vs_stress, stress_sweep, run_portfol
 # ═══════════════════════════════════════════════════════════════════════
 
 class BorrowerInput(BaseModel):
-    """All fields the model needs.  Loose bounds — validation_rules adds warnings."""
+    """All fields the model needs.  Loose bounds: validation_rules adds warnings."""
     loan_amount: float = Field(15000, description="Loan amount ($)")
     interest_rate: float = Field(12.5, description="Interest rate (%)")
     annual_income: float = Field(65000, description="Annual income ($)")
@@ -97,7 +97,7 @@ class SensitivityInput(BaseModel):
 # ═══════════════════════════════════════════════════════════════════════
 
 app = FastAPI(
-    title="Credit Risk Scoring — Interactive System",
+    title="Credit Risk Scoring: Interactive System",
     version="2.0.0",
 )
 
@@ -242,7 +242,7 @@ async def sensitivity_sweep_endpoint(inp: SensitivityInput):
 
 @app.post("/api/stress/compare")
 async def stress_compare(inp: PortfolioInput):
-    """Base vs Stressed comparison — same as portfolio/simulate."""
+    """Base vs Stressed comparison: same as portfolio/simulate."""
     probs, _ = model_logic.get_test_probabilities()
     result = compare_base_vs_stress(
         default_probs=probs,
@@ -260,7 +260,7 @@ async def stress_compare(inp: PortfolioInput):
 
 @app.post("/api/stress/sweep")
 async def stress_sweep_endpoint(inp: PortfolioInput):
-    """Sweep across stress multipliers 1.0–2.0."""
+    """Sweep across stress multipliers 1.0 to 2.0."""
     probs, _ = model_logic.get_test_probabilities()
     results = stress_sweep(
         default_probs=probs,
