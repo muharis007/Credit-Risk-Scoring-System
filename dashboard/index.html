@@ -259,8 +259,9 @@ body {
 }
 .hbar-label {
   font-size: 0.75rem; color: var(--text-muted);
-  text-align: right; overflow: hidden;
-  text-overflow: ellipsis; white-space: nowrap;
+  text-align: right; overflow: visible;
+  white-space: nowrap;
+  display: flex; align-items: center; justify-content: flex-end; gap: 2px;
 }
 .hbar-track {
   height: 22px; background: var(--lavender-bg);
@@ -398,6 +399,254 @@ body {
 .delay-4 { animation-delay: 0.20s; }
 .delay-5 { animation-delay: 0.25s; }
 .delay-6 { animation-delay: 0.30s; }
+
+/* ═══════════════════════════════════════════════════════════
+   INFO TOOLTIP
+   ═══════════════════════════════════════════════════════════ */
+.info-tip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #c5cae9; color: #6B7094;
+  font-size: 9px; font-weight: 700; font-style: italic;
+  font-family: Georgia, serif;
+  cursor: help; position: relative;
+  flex-shrink: 0; margin-left: 5px; vertical-align: middle;
+  line-height: 1; user-select: none;
+  transition: background 0.15s;
+}
+.info-tip:hover { background: #a0a8d0; color: #fff; }
+.info-tip .tip-text {
+  visibility: hidden; opacity: 0;
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  background: #2c2c3a; color: #f0f0f5;
+  font-size: 11px; font-weight: 400; font-style: normal;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 12px; border-radius: 8px;
+  white-space: normal; width: 220px;
+  line-height: 1.5; text-align: left;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  pointer-events: none;
+  transition: opacity 0.18s, visibility 0.18s;
+  z-index: 1000;
+}
+.info-tip .tip-text::after {
+  content: ''; position: absolute; top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: #2c2c3a;
+}
+.info-tip:hover .tip-text { visibility: visible; opacity: 1; }
+
+/* Tooltip in dark KPI column needs lighter bg */
+.kpi-column .info-tip { background: rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); }
+.kpi-column .info-tip:hover { background: rgba(255,255,255,0.35); color: #fff; }
+
+/* Make card-title inline-flex so tip aligns */
+.card-title { display: inline-flex; align-items: center; }
+
+/* ═══════════════════════════════════════════════════════════
+   INTERACTIVE SIMULATION PAGES — NEW CSS
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Form Inputs ── */
+.sim-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+.sim-field { display: flex; flex-direction: column; gap: 4px; }
+.sim-field label {
+  font-size: 0.72rem; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.3px;
+  display: flex; align-items: center; gap: 4px;
+}
+.sim-field input, .sim-field select {
+  padding: 10px 14px; border-radius: 10px;
+  border: 1.5px solid #dde2f7; background: var(--white);
+  font-size: 0.92rem; font-family: 'Inter', sans-serif;
+  color: var(--text-dark); outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.sim-field input:focus, .sim-field select:focus {
+  border-color: var(--navy); box-shadow: 0 0 0 3px rgba(29,12,96,0.08);
+}
+.sim-field input.warn-border { border-color: #f9a825; }
+.sim-field input.err-border  { border-color: #E53935; }
+
+.sim-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--navy); color: var(--white);
+  border: none; padding: 13px 30px; border-radius: 12px;
+  font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; margin-top: 8px;
+  box-shadow: 0 4px 16px rgba(29,12,96,0.2);
+}
+.sim-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(29,12,96,0.3); }
+.sim-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.sim-btn.secondary { background: var(--lavender-bg); color: var(--navy); box-shadow: none; }
+.sim-btn.secondary:hover { background: #dce0f8; }
+
+/* ── Warning Alerts ── */
+.alert-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.alert-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 0.82rem; line-height: 1.5;
+}
+.alert-item.error   { background: rgba(229,57,53,0.08); color: #b71c1c; border-left: 3px solid #E53935; }
+.alert-item.warning { background: rgba(249,168,37,0.10); color: #e65100; border-left: 3px solid #f9a825; }
+.alert-item.info    { background: rgba(103,221,174,0.10); color: #1b5e20; border-left: 3px solid var(--mint); }
+.alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── Result Panel ── */
+.result-panel {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow-md); padding: 28px;
+  border-top: 4px solid var(--mint);
+}
+.result-panel.reject { border-top-color: #E53935; }
+.result-panel.moderate { border-top-color: #f9a825; }
+.result-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.result-pd {
+  font-size: 2.6rem; font-weight: 800; letter-spacing: -1px;
+}
+.result-pd.low { color: var(--mint); }
+.result-pd.moderate { color: #f9a825; }
+.result-pd.high { color: #E53935; }
+.result-pd.very-high { color: #b71c1c; }
+.result-badge {
+  display: inline-flex; padding: 8px 20px; border-radius: 24px;
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.result-badge.approve { background: rgba(103,221,174,0.15); color: #0d9668; }
+.result-badge.reject  { background: rgba(229,57,53,0.12); color: #c62828; }
+
+.risk-factors-list { margin-top: 16px; }
+.risk-factor-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 0; border-bottom: 1px solid #f5f6ff;
+  font-size: 0.85rem; color: var(--text-dark);
+}
+.risk-factor-item:last-child { border-bottom: none; }
+.risk-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.risk-dot.red { background: #E53935; }
+.risk-dot.yellow { background: #f9a825; }
+.risk-dot.green { background: var(--mint); }
+
+/* ── Slider ── */
+.slider-group { margin-bottom: 18px; }
+.slider-group label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.3px;
+  margin-bottom: 6px;
+}
+.slider-group .slider-val {
+  font-size: 0.88rem; font-weight: 800; color: var(--navy);
+  text-transform: none; letter-spacing: 0;
+}
+.slider-group input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--mint) 0%, var(--navy) 100%);
+  outline: none; cursor: pointer;
+}
+.slider-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--navy); border: 3px solid var(--white);
+  box-shadow: 0 2px 6px rgba(29,12,96,0.3);
+  cursor: pointer; transition: transform 0.15s;
+}
+.slider-group input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* ── Simulation Grid ── */
+.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sim-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.sim-grid-full { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (max-width: 1100px) {
+  .sim-grid, .sim-grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ── Demo Mode ── */
+.demo-section { margin-bottom: 24px; }
+.demo-section-title {
+  font-size: 0.88rem; font-weight: 700; color: var(--navy);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.cm-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4px; max-width: 320px;
+}
+.cm-cell {
+  padding: 16px 12px; border-radius: 10px;
+  text-align: center; font-weight: 700;
+}
+.cm-cell .cm-val { font-size: 1.4rem; }
+.cm-cell .cm-lbl { font-size: 0.68rem; text-transform: uppercase; margin-top: 4px; opacity: 0.7; }
+.cm-tp { background: rgba(103,221,174,0.2); color: #0d9668; }
+.cm-tn { background: rgba(103,221,174,0.12); color: #0d9668; }
+.cm-fp { background: rgba(229,57,53,0.1); color: #c62828; }
+.cm-fn { background: rgba(229,57,53,0.2); color: #c62828; }
+
+/* ── Collapsible Panel ── */
+.collapsible-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; background: var(--lavender-bg);
+  border-radius: 12px; cursor: pointer; user-select: none;
+  font-size: 0.88rem; font-weight: 600; color: var(--navy);
+  transition: background 0.2s; margin-bottom: 4px;
+}
+.collapsible-header:hover { background: #dce0f8; }
+.collapsible-header .chevron { transition: transform 0.3s; }
+.collapsible-header.open .chevron { transform: rotate(180deg); }
+.collapsible-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease-out;
+  padding: 0 18px;
+}
+.collapsible-body.open {
+  max-height: 2000px;
+  padding: 16px 18px;
+}
+
+/* ── Metric Tile ── */
+.metric-tile {
+  background: var(--lavender-bg); border-radius: 14px;
+  padding: 18px; text-align: center;
+}
+.metric-tile .mt-val {
+  font-size: 1.8rem; font-weight: 800; color: var(--navy);
+}
+.metric-tile .mt-lbl {
+  font-size: 0.72rem; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; margin-top: 4px;
+}
+
+/* ── Demo toggle ── */
+.demo-toggle-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; background: var(--navy); border-radius: 14px;
+  margin-bottom: 20px; color: var(--white);
+}
+.demo-toggle-bar .label { font-size: 0.92rem; font-weight: 600; }
+.demo-toggle-bar .badge-demo {
+  background: var(--lime); color: var(--navy);
+  padding: 6px 16px; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 700;
+}
+
+/* ── Loading spinner ── */
+.spinner {
+  display: inline-block; width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white; border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
 </style>
 </head>
 <body>
@@ -427,6 +676,26 @@ body {
   <button class="sidebar-btn" data-page="portfolio" title="Portfolio & Risk">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </svg>
+  </button>
+
+  <div style="width:32px;border-top:1px solid #dde2f7;margin:6px 0;"></div>
+
+  <button class="sidebar-btn" data-page="simulator" title="Borrower Simulator">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </svg>
+  </button>
+
+  <button class="sidebar-btn" data-page="portsim" title="Portfolio Simulator">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+    </svg>
+  </button>
+
+  <button class="sidebar-btn" data-page="demo" title="Demo Mode">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
     </svg>
   </button>
 </nav>
@@ -465,7 +734,7 @@ body {
               </div>
               <div class="stat-pill">
                 <div class="num" id="lp-auc">—</div>
-                <div class="lbl">Best ROC-AUC</div>
+                <div class="lbl">Best AUC</div>
               </div>
             </div>
           </div>
@@ -480,22 +749,22 @@ body {
       <!-- KPI Cards -->
       <div class="kpi-column animate-in delay-1" id="kpi-col">
         <div class="kpi-item">
-          <div class="kpi-label"><span class="kpi-icon" style="background:rgba(103,221,174,0.2)">📈</span> Default Rate</div>
+          <div class="kpi-label"><span class="kpi-icon" style="background:rgba(103,221,174,0.2)">📈</span> Default Rate <span class="info-tip">i<span class="tip-text">Percentage of borrowers in the dataset who failed to repay their loans.</span></span></div>
           <div class="kpi-value" id="kpi-default-rate">—</div>
           <div class="kpi-sub" id="kpi-default-sub"></div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-label"><span class="kpi-icon" style="background:rgba(200,242,101,0.2)">🎯</span> Best ROC-AUC</div>
+          <div class="kpi-label"><span class="kpi-icon" style="background:rgba(200,242,101,0.2)">🎯</span> Best AUC <span class="info-tip">i<span class="tip-text">Area Under the ROC Curve — measures how well the model distinguishes defaulters from non-defaulters. 1.0 = perfect, 0.5 = random guess.</span></span></div>
           <div class="kpi-value" id="kpi-auc">—</div>
           <div class="kpi-sub">Logistic Regression</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-label"><span class="kpi-icon" style="background:rgba(103,221,174,0.2)">⚖️</span> Optimal Threshold</div>
+          <div class="kpi-label"><span class="kpi-icon" style="background:rgba(103,221,174,0.2)">⚖️</span> Best Cutoff <span class="info-tip">i<span class="tip-text">The probability cutoff that maximizes net profit — borrowers above this score are rejected.</span></span></div>
           <div class="kpi-value" id="kpi-threshold">—</div>
           <div class="kpi-sub" id="kpi-threshold-sub"></div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-label"><span class="kpi-icon" style="background:rgba(200,242,101,0.2)">💰</span> Max Net Profit</div>
+          <div class="kpi-label"><span class="kpi-icon" style="background:rgba(200,242,101,0.2)">💰</span> Peak Profit <span class="info-tip">i<span class="tip-text">Maximum net profit on the test set at the optimal cutoff (revenue from good loans minus losses from defaults).</span></span></div>
           <div class="kpi-value" id="kpi-profit">—</div>
           <div class="kpi-sub">(test set)</div>
         </div>
@@ -504,7 +773,7 @@ body {
       <!-- Main Chart: ROC Curve -->
       <div class="card animate-in delay-2">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <div class="card-title">ROC Curve — Model Comparison</div>
+          <div class="card-title">ROC Curve <span class="info-tip">i<span class="tip-text">Receiver Operating Characteristic — plots true positive rate vs. false positive rate at every threshold. Higher curve = better model.</span></span></div>
           <div class="toggle-group" id="main-chart-toggle">
             <button class="toggle-btn active" data-chart="roc">ROC</button>
             <button class="toggle-btn" data-chart="pr">PR Curve</button>
@@ -519,7 +788,7 @@ body {
       <!-- Feature Importance -->
       <div class="card animate-in delay-3">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <div class="card-title">Feature Importance</div>
+          <div class="card-title">Feature Importance <span class="info-tip">i<span class="tip-text">Shows which borrower attributes most influence the model's predictions. SHAP = game-theory impact; XGBoost = tree split importance.</span></span></div>
           <div class="toggle-group" id="importance-toggle">
             <button class="toggle-btn active" data-mode="shap">SHAP</button>
             <button class="toggle-btn" data-mode="xgb">XGBoost</button>
@@ -532,7 +801,7 @@ body {
     <div class="grid-bottom">
       <!-- Probability Distribution -->
       <div class="card animate-in delay-4">
-        <div class="card-title">Score Distribution by Outcome</div>
+        <div class="card-title">Risk Score Distribution <span class="info-tip">i<span class="tip-text">How the model's predicted default probabilities are spread across actual defaulters vs. non-defaulters. Good separation = better model.</span></span></div>
         <div class="chart-container" style="height:280px;">
           <canvas id="chart-prob-dist"></canvas>
         </div>
@@ -540,7 +809,7 @@ body {
 
       <!-- Model Comparison Table -->
       <div class="card animate-in delay-5">
-        <div class="card-title">Model Comparison</div>
+        <div class="card-title">Model Comparison <span class="info-tip">i<span class="tip-text">Side-by-side performance of Logistic Regression (simple, interpretable) vs. XGBoost (complex, ensemble). Higher is better for all metrics shown.</span></span></div>
         <table class="data-table">
           <thead><tr><th>Metric</th><th class="num">Logistic</th><th class="num">XGBoost</th><th>Winner</th></tr></thead>
           <tbody id="model-comparison-body"></tbody>
@@ -549,7 +818,7 @@ body {
 
       <!-- Insights -->
       <div class="card animate-in delay-6">
-        <div class="card-title">Key Insights</div>
+        <div class="card-title">Key Insights <span class="info-tip">i<span class="tip-text">Auto-generated takeaways from the pipeline results — model winner, top risk driver, and threshold economics.</span></span></div>
         <div class="insight-text" id="insights-text"></div>
       </div>
     </div>
@@ -560,13 +829,13 @@ body {
     <div class="portfolio-grid-top">
       <!-- Coefficients -->
       <div class="card animate-in delay-1">
-        <div class="card-title">Logistic Regression — Odds Ratios</div>
+        <div class="card-title">Odds Ratios <span class="info-tip">i<span class="tip-text">Odds Ratio shows how each feature changes default odds. OR > 1 means higher risk; OR < 1 means lower risk per unit increase.</span></span></div>
         <div class="hbar-list" id="odds-ratio-bars" style="max-height:400px;overflow-y:auto;"></div>
       </div>
 
       <!-- Threshold Optimization -->
       <div class="card animate-in delay-2">
-        <div class="card-title">Threshold Optimization — Net Profit</div>
+        <div class="card-title">Cutoff vs. Profit <span class="info-tip">i<span class="tip-text">Shows how net profit and default rate change as you raise or lower the approval cutoff. The peak is the optimal operating point.</span></span></div>
         <div class="chart-container" style="height:320px;">
           <canvas id="chart-threshold"></canvas>
         </div>
@@ -576,9 +845,9 @@ body {
     <div class="portfolio-grid-bottom">
       <!-- Threshold Table -->
       <div class="card animate-in delay-3">
-        <div class="card-title">Threshold Comparison Table</div>
+        <div class="card-title">Cutoff Table <span class="info-tip">i<span class="tip-text">How key business metrics change at different probability cutoffs. ★ marks the profit-maximizing cutoff.</span></span></div>
         <table class="data-table">
-          <thead><tr><th>Threshold</th><th class="num">Approval %</th><th class="num">Default Rate</th><th class="num">Net Profit</th><th class="num">$/Loan</th></tr></thead>
+          <thead><tr><th>Cutoff <span class="info-tip">i<span class="tip-text">Probability score above which a loan application is rejected.</span></span></th><th class="num">Approved %</th><th class="num">Def. Rate</th><th class="num">Profit</th><th class="num">$/Loan</th></tr></thead>
           <tbody id="threshold-table-body"></tbody>
         </table>
       </div>
@@ -586,7 +855,7 @@ body {
       <!-- Borrower Explanation -->
       <div class="card animate-in delay-4">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <div class="card-title">Borrower SHAP Explanation</div>
+          <div class="card-title">Borrower Breakdown <span class="info-tip">i<span class="tip-text">SHAP values for one specific borrower — red bars push toward default, green bars push toward safe. Each bar is one feature's contribution.</span></span></div>
           <div class="toggle-group" id="borrower-toggle">
             <button class="toggle-btn active" data-who="default">Defaulter</button>
             <button class="toggle-btn" data-who="good">Non-Default</button>
@@ -602,34 +871,34 @@ body {
     <div class="portfolio-grid-top">
       <!-- Portfolio KPIs -->
       <div class="card animate-in delay-1">
-        <div class="card-title">$10M Portfolio — Base Case</div>
+        <div class="card-title">$10M Portfolio — Base Case <span class="info-tip">i<span class="tip-text">Monte Carlo simulation of a $10M loan book using the model's predicted probabilities and the optimal cutoff.</span></span></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;">
           <div>
-            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Portfolio Size</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Total Capital <span class="info-tip">i<span class="tip-text">Total dollar amount deployed across all approved loans.</span></span></div>
             <div style="font-size:1.4rem;font-weight:800;" id="port-size">—</div>
           </div>
           <div>
-            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Number of Loans</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;"># Loans <span class="info-tip">i<span class="tip-text">Number of individual loans funded in the portfolio.</span></span></div>
             <div style="font-size:1.4rem;font-weight:800;" id="port-nloans">—</div>
           </div>
           <div>
-            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Expected Default Rate</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Exp. Default Rate <span class="info-tip">i<span class="tip-text">Average predicted default probability across all approved borrowers.</span></span></div>
             <div style="font-size:1.4rem;font-weight:800;color:#E53935;" id="port-defrate">—</div>
           </div>
           <div>
-            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Expected ROI</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">ROI <span class="info-tip">i<span class="tip-text">Return on Investment — net return divided by total capital deployed.</span></span></div>
             <div style="font-size:1.4rem;font-weight:800;" id="port-roi">—</div>
           </div>
           <div>
-            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Interest Income</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Interest Earned <span class="info-tip">i<span class="tip-text">Total expected interest income from non-defaulting borrowers.</span></span></div>
             <div style="font-size:1.4rem;font-weight:800;color:var(--mint);" id="port-income">—</div>
           </div>
           <div>
-            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Credit Loss</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Losses <span class="info-tip">i<span class="tip-text">Expected credit losses — principal lost from defaulting borrowers × loss-given-default rate.</span></span></div>
             <div style="font-size:1.4rem;font-weight:800;color:#E53935;" id="port-loss">—</div>
           </div>
           <div style="grid-column:1/-1;">
-            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Net Return</div>
+            <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:2px;">Net Return <span class="info-tip">i<span class="tip-text">Interest earned minus credit losses — the bottom-line P&L of this loan book.</span></span></div>
             <div style="font-size:1.8rem;font-weight:800;" id="port-net">—</div>
           </div>
         </div>
@@ -637,7 +906,7 @@ body {
 
       <!-- VaR Chart -->
       <div class="card animate-in delay-2">
-        <div class="card-title">Value at Risk — Loss Distribution</div>
+        <div class="card-title">Loss Distribution <span class="info-tip">i<span class="tip-text">Value at Risk (VaR) — the maximum loss you'd expect at a given confidence level, from 5,000 Monte Carlo trials.</span></span></div>
         <div class="chart-container" style="height:300px;">
           <canvas id="chart-var"></canvas>
         </div>
@@ -647,17 +916,310 @@ body {
     <div class="portfolio-grid-bottom">
       <!-- Stress Comparison -->
       <div class="card animate-in delay-3">
-        <div class="card-title">Scenario Comparison — Base vs. Stress (+20% PD)</div>
+        <div class="card-title">Base vs. Stress <span class="info-tip">i<span class="tip-text">Compares portfolio outcomes under normal conditions versus a +20% increase in default probabilities (mild recession scenario).</span></span></div>
         <div class="stress-comparison" id="stress-comparison"></div>
       </div>
 
       <!-- Risk Insights -->
       <div class="card animate-in delay-4">
-        <div class="card-title">Risk Analysis</div>
+        <div class="card-title">Risk Analysis <span class="info-tip">i<span class="tip-text">Expert commentary on model risk, stress test implications, and capital adequacy considerations.</span></span></div>
         <div class="insight-text" id="risk-insights"></div>
       </div>
     </div>
   </div>
+
+  <!-- ═══════════ PAGE: BORROWER SIMULATOR ═══════════ -->
+  <div id="page-simulator" class="page">
+    <div class="sim-grid">
+      <!-- LEFT: Input Form -->
+      <div class="card animate-in delay-1">
+        <div class="card-title">Borrower Application <span class="info-tip">i<span class="tip-text">Modify any field to see how the model responds. Validation warnings appear in real time.</span></span></div>
+        <div class="sim-form" id="sim-form">
+          <div class="sim-field">
+            <label>Income ($) <span class="info-tip">i<span class="tip-text">Borrower's reported yearly gross income.</span></span></label>
+            <input type="number" id="sim-income" value="65000" min="0" step="1000">
+          </div>
+          <div class="sim-field">
+            <label>Loan Amount ($) <span class="info-tip">i<span class="tip-text">Dollar amount of the loan requested.</span></span></label>
+            <input type="number" id="sim-loan" value="15000" min="500" step="500">
+          </div>
+          <div class="sim-field">
+            <label>Interest Rate (%) <span class="info-tip">i<span class="tip-text">Annual interest rate charged on the loan.</span></span></label>
+            <input type="number" id="sim-rate" value="12.5" min="0.1" max="60" step="0.5">
+          </div>
+          <div class="sim-field">
+            <label>DTI (%) <span class="info-tip">i<span class="tip-text">Debt-to-Income ratio — total monthly obligations ÷ gross monthly income.</span></span></label>
+            <input type="number" id="sim-dti" value="15" min="0" max="200" step="1">
+          </div>
+          <div class="sim-field">
+            <label>Employment (yrs) <span class="info-tip">i<span class="tip-text">Years at current employer.</span></span></label>
+            <input type="number" id="sim-emp" value="5" min="0" max="60" step="0.5">
+          </div>
+          <div class="sim-field">
+            <label>Credit History (yrs) <span class="info-tip">i<span class="tip-text">Age of the oldest credit line.</span></span></label>
+            <input type="number" id="sim-credit" value="10" min="0" max="70" step="1">
+          </div>
+          <div class="sim-field">
+            <label>Home Ownership</label>
+            <select id="sim-home">
+              <option value="MORTGAGE">Mortgage</option>
+              <option value="RENT">Rent</option>
+              <option value="OWN">Own</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label>Loan Purpose</label>
+            <select id="sim-purpose">
+              <option value="debt_consolidation">Debt Consolidation</option>
+              <option value="credit_card">Credit Card</option>
+              <option value="home_improvement">Home Improvement</option>
+              <option value="major_purchase">Major Purchase</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label>Open Accounts</label>
+            <input type="number" id="sim-accts" value="8" min="0" max="50" step="1">
+          </div>
+          <div class="sim-field">
+            <label>Credit Limit ($)</label>
+            <input type="number" id="sim-limit" value="45000" min="0" step="1000">
+          </div>
+          <div class="sim-field">
+            <label>Revolving Use (%) <span class="info-tip">i<span class="tip-text">Percentage of revolving credit currently used.</span></span></label>
+            <input type="number" id="sim-revol" value="35" min="0" max="100" step="1">
+          </div>
+          <div class="sim-field">
+            <label>Inquiries (6mo)</label>
+            <input type="number" id="sim-inq" value="1" min="0" max="15" step="1">
+          </div>
+          <div class="sim-field">
+            <label>Late Payments (2yr)</label>
+            <input type="number" id="sim-delinq" value="0" min="0" max="15" step="1">
+          </div>
+          <div class="sim-field">
+            <label>Public Records</label>
+            <input type="number" id="sim-pub" value="0" min="0" max="10" step="1">
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:12px; align-items:center;">
+          <button class="sim-btn" id="sim-predict-btn" onclick="runBorrowerSim()">
+            ⚡ Predict Risk
+          </button>
+          <button class="sim-btn secondary" onclick="resetBorrowerForm()">Reset</button>
+        </div>
+        <div class="alert-list" id="sim-validation"></div>
+      </div>
+
+      <!-- RIGHT: Result -->
+      <div>
+        <div class="result-panel animate-in delay-2" id="sim-result-panel" style="margin-bottom:16px;">
+          <div style="text-align:center;padding:40px 0;color:var(--text-muted);">
+            <div style="font-size:2.5rem;margin-bottom:12px;">🎯</div>
+            <div style="font-size:0.95rem;">Click <strong>Predict Risk</strong> to run the model</div>
+          </div>
+        </div>
+
+        <!-- Sensitivity Mini-Chart -->
+        <div class="card animate-in delay-3">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div class="card-title">Sensitivity Analysis <span class="info-tip">i<span class="tip-text">Shows how default probability changes as you sweep one variable while holding others constant.</span></span></div>
+            <div class="toggle-group" id="sensitivity-toggle">
+              <button class="toggle-btn active" data-field="dti">DTI</button>
+              <button class="toggle-btn" data-field="interest_rate">Rate</button>
+              <button class="toggle-btn" data-field="loan_amount">Loan</button>
+            </div>
+          </div>
+          <div class="chart-container" style="height:240px;">
+            <canvas id="chart-sensitivity"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PAGE: PORTFOLIO SIMULATOR ═══════════ -->
+  <div id="page-portsim" class="page">
+    <div class="sim-grid">
+      <!-- LEFT: Controls -->
+      <div class="card animate-in delay-1">
+        <div class="card-title">Portfolio Parameters <span class="info-tip">i<span class="tip-text">Adjust the sliders to see how portfolio outcomes change in real time. Warnings trigger dynamically.</span></span></div>
+
+        <div class="slider-group">
+          <label>Portfolio Size <span class="slider-val" id="ps-size-val">$10M</span></label>
+          <input type="range" id="ps-size" min="1000000" max="100000000" value="10000000" step="1000000">
+        </div>
+
+        <div class="slider-group">
+          <label>Avg. Loan Size <span class="slider-val" id="ps-loan-val">$15,000</span></label>
+          <input type="range" id="ps-loan" min="5000" max="100000" value="15000" step="1000">
+        </div>
+
+        <div class="slider-group">
+          <label>Net Interest Margin <span class="slider-val" id="ps-rate-val">8.0%</span></label>
+          <input type="range" id="ps-rate" min="0.01" max="0.25" value="0.08" step="0.005">
+        </div>
+
+        <div class="slider-group">
+          <label>LGD <span class="info-tip">i<span class="tip-text">Loss Given Default — percentage of loan principal lost when a borrower defaults (after recovery).</span></span> <span class="slider-val" id="ps-lgd-val">75%</span></label>
+          <input type="range" id="ps-lgd" min="0.1" max="1.0" value="0.75" step="0.05">
+        </div>
+
+        <div class="slider-group">
+          <label>Approval Threshold <span class="info-tip">i<span class="tip-text">PD cutoff — borrowers with predicted default probability above this are rejected.</span></span> <span class="slider-val" id="ps-thresh-val">0.200</span></label>
+          <input type="range" id="ps-thresh" min="0.01" max="0.99" value="0.20" step="0.01">
+        </div>
+
+        <div class="slider-group">
+          <label>Stress Multiplier <span class="info-tip">i<span class="tip-text">Multiplicative shock to default probabilities. 1.2 = +20% increase (moderate recession). 1.5+ = severe downturn.</span></span> <span class="slider-val" id="ps-stress-val">1.20×</span></label>
+          <input type="range" id="ps-stress" min="1.0" max="2.0" value="1.20" step="0.05">
+        </div>
+
+        <button class="sim-btn" id="ps-run-btn" onclick="runPortfolioSim()" style="width:100%;justify-content:center;">
+          📊 Run Simulation
+        </button>
+        <div class="alert-list" id="ps-validation"></div>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div>
+        <!-- KPI Tiles -->
+        <div class="sim-grid-3 animate-in delay-2" id="ps-kpis" style="display:none;">
+          <div class="metric-tile">
+            <div class="mt-val" id="ps-net">—</div>
+            <div class="mt-lbl">Net Return (Base)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="mt-val" id="ps-net-stress">—</div>
+            <div class="mt-lbl">Net Return (Stress)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="mt-val" id="ps-roi">—</div>
+            <div class="mt-lbl">ROI (Base)</div>
+          </div>
+        </div>
+
+        <!-- Base vs Stress Table -->
+        <div class="card animate-in delay-3" id="ps-comparison-card" style="display:none;margin-bottom:16px;">
+          <div class="card-title">Base vs. Stressed <span class="info-tip">i<span class="tip-text">Side-by-side comparison of portfolio metrics under normal vs stressed conditions.</span></span></div>
+          <div class="stress-comparison" id="ps-comparison"></div>
+        </div>
+
+        <!-- Stress Sweep Chart -->
+        <div class="card animate-in delay-4" id="ps-sweep-card" style="display:none;">
+          <div class="card-title">Stress Sensitivity Curve <span class="info-tip">i<span class="tip-text">Shows how portfolio profit and losses change as the stress multiplier increases from 1.0× to 2.0×.</span></span></div>
+          <div class="chart-container" style="height:260px;">
+            <canvas id="chart-stress-sweep"></canvas>
+          </div>
+        </div>
+
+        <!-- Guardrail Warnings -->
+        <div class="alert-list" id="ps-guardrails" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PAGE: DEMO MODE ═══════════ -->
+  <div id="page-demo" class="page">
+    <div class="demo-toggle-bar animate-in delay-1">
+      <span class="label">🎓 Demo Mode — Model Performance & Explainability</span>
+      <span class="badge-demo">LIVE MODEL</span>
+    </div>
+
+    <div class="sim-grid">
+      <!-- LEFT: Model Metrics -->
+      <div>
+        <!-- KPI Tiles -->
+        <div class="sim-grid-3 animate-in delay-2" id="demo-kpis">
+          <div class="metric-tile">
+            <div class="mt-val" id="demo-auc">—</div>
+            <div class="mt-lbl">ROC-AUC <span class="info-tip">i<span class="tip-text">Area under the ROC curve — 1.0 = perfect discriminator, 0.5 = random coin flip.</span></span></div>
+          </div>
+          <div class="metric-tile">
+            <div class="mt-val" id="demo-brier">—</div>
+            <div class="mt-lbl">Brier Score <span class="info-tip">i<span class="tip-text">Mean squared error of predicted probabilities. Lower is better (0 = perfect calibration).</span></span></div>
+          </div>
+          <div class="metric-tile">
+            <div class="mt-val" id="demo-ntest">—</div>
+            <div class="mt-lbl">Test Samples</div>
+          </div>
+        </div>
+
+        <!-- Confusion Matrix -->
+        <div class="card animate-in delay-3" style="margin-top:16px;">
+          <div class="card-title">Confusion Matrix <span class="info-tip">i<span class="tip-text">Shows how many predictions were correct (TP, TN) vs incorrect (FP, FN) at the optimal threshold.</span></span></div>
+          <div style="display:flex;gap:20px;align-items:flex-start;margin-top:12px;">
+            <div class="cm-grid" id="demo-cm">
+              <div class="cm-cell cm-tn"><div class="cm-val">—</div><div class="cm-lbl">True Neg</div></div>
+              <div class="cm-cell cm-fp"><div class="cm-val">—</div><div class="cm-lbl">False Pos</div></div>
+              <div class="cm-cell cm-fn"><div class="cm-val">—</div><div class="cm-lbl">False Neg</div></div>
+              <div class="cm-cell cm-tp"><div class="cm-val">—</div><div class="cm-lbl">True Pos</div></div>
+            </div>
+            <div class="insight-text" id="demo-cm-insight" style="flex:1;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Feature Importance + Explanations -->
+      <div>
+        <div class="card animate-in delay-4">
+          <div class="card-title">XGBoost Feature Importance <span class="info-tip">i<span class="tip-text">How much each feature contributed to the model's splits. Higher = more influential in predictions.</span></span></div>
+          <div class="chart-container" style="height:320px;">
+            <canvas id="chart-demo-fi"></canvas>
+          </div>
+        </div>
+
+        <!-- Collapsible Explanation Panels -->
+        <div style="margin-top:16px;" class="animate-in delay-5">
+          <div class="collapsible-header" onclick="toggleCollapsible(this)">
+            📖 What does ROC-AUC mean?
+            <span class="chevron">▼</span>
+          </div>
+          <div class="collapsible-body">
+            <p class="insight-text">ROC-AUC (Area Under the Receiver Operating Characteristic Curve) measures
+            how well the model ranks defaulters above non-defaulters. An AUC of <strong>0.75</strong> means
+            that, given a random defaulter and a random non-defaulter, the model correctly assigns a higher
+            default probability to the defaulter 75% of the time. A score of 0.5 = random, 1.0 = perfect.</p>
+          </div>
+
+          <div class="collapsible-header" onclick="toggleCollapsible(this)" style="margin-top:6px;">
+            📖 Why not just use accuracy?
+            <span class="chevron">▼</span>
+          </div>
+          <div class="collapsible-body">
+            <p class="insight-text">With a ~23% default rate, a model that predicts "no default" for everyone
+            achieves ~77% accuracy — but catches zero defaults. In lending, <strong>missing a default costs
+            far more</strong> than wrongly rejecting a good borrower. That's why we use precision, recall,
+            F1, and ROC-AUC instead of accuracy.</p>
+          </div>
+
+          <div class="collapsible-header" onclick="toggleCollapsible(this)" style="margin-top:6px;">
+            📖 What is the Brier score?
+            <span class="chevron">▼</span>
+          </div>
+          <div class="collapsible-body">
+            <p class="insight-text">The Brier score is the mean squared error between predicted probabilities
+            and actual outcomes (0 or 1). A score of <strong>0.0</strong> means perfect calibration. For
+            reference, a naïve model that always predicts the base rate (~0.23) would have a Brier score of
+            about <strong>0.177</strong>. Our model should beat that significantly.</p>
+          </div>
+
+          <div class="collapsible-header" onclick="toggleCollapsible(this)" style="margin-top:6px;">
+            📖 How does the threshold affect business outcomes?
+            <span class="chevron">▼</span>
+          </div>
+          <div class="collapsible-body">
+            <p class="insight-text">The threshold is the PD cutoff above which we reject borrowers. A <strong>low
+            threshold</strong> (e.g., 0.10) is conservative — few loans approved, low default rate, but
+            less revenue. A <strong>high threshold</strong> (e.g., 0.50) is aggressive — more loans, more
+            defaults, potentially negative profit. The optimal threshold maximizes <strong>net profit =
+            (good loans × profit) - (defaults × loss)</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════
@@ -679,6 +1241,50 @@ const LAVENDER= '#E4E9FF';
 const RED     = '#E53935';
 const NAVY_40 = 'rgba(29,12,96,0.4)';
 const MINT_40 = 'rgba(103,221,174,0.4)';
+
+// ── Feature name mapping (raw → short, readable) ──
+const FEAT = {
+  loan_amount:           'Loan Amt',
+  interest_rate:         'Interest %',
+  annual_income:         'Income',
+  dti:                   'DTI',
+  employment_length:     'Job Tenure',
+  credit_history_years:  'Credit Age',
+  open_accounts:         'Open Accts',
+  total_credit_limit:    'Credit Limit',
+  revol_utilization:     'Revolving Use',
+  inquiries_last_6mo:    'Recent Pulls',
+  delinquencies_2yr:     'Late Pmts (2yr)',
+  months_since_delinq:   'Mo. Since Late',
+  pub_record:            'Public Recs',
+  has_delinq_history:    'Has Late Hist.',
+  home_ownership_encoded:'Home Owner',
+  purpose_encoded:       'Loan Purpose',
+};
+
+// ── Tooltip descriptions per feature ──
+const FEAT_TIP = {
+  loan_amount:           'Dollar amount of the loan requested by the applicant.',
+  interest_rate:         'Annual interest rate charged on the loan.',
+  annual_income:         'Borrower\'s reported yearly gross income.',
+  dti:                   'Debt-to-Income ratio — total monthly debt payments divided by gross monthly income.',
+  employment_length:     'Years at current employer.',
+  credit_history_years:  'Age of the borrower\'s oldest credit line, in years.',
+  open_accounts:         'Number of currently open credit accounts (cards, loans, etc.).',
+  total_credit_limit:    'Sum of credit limits across all revolving accounts.',
+  revol_utilization:     'Percentage of available revolving credit currently in use.',
+  inquiries_last_6mo:    'Number of hard credit pulls in the last 6 months.',
+  delinquencies_2yr:     'Count of 30+ day late payments in the past 2 years.',
+  months_since_delinq:   'Months elapsed since the borrower\'s most recent late payment.',
+  pub_record:            'Number of negative public records (bankruptcies, liens, etc.).',
+  has_delinq_history:    'Whether the borrower has any delinquency history (yes/no flag).',
+  home_ownership_encoded:'Home ownership status: rent, mortgage, or own.',
+  purpose_encoded:       'Stated purpose of the loan (debt consolidation, home improvement, etc.).',
+};
+
+function rename(raw) { return FEAT[raw] || raw; }
+function tip(text) { return `<span class="info-tip">i<span class="tip-text">${text}</span></span>`; }
+function featureTip(raw) { return FEAT_TIP[raw] ? tip(FEAT_TIP[raw]) : ''; }
 
 // ═══════════════════════════════════════════════════════════
 // NAVIGATION
@@ -777,7 +1383,7 @@ function renderMainChart(type) {
         data: [{x:0,y:0},{x:1,y:1}],
         borderColor: '#c5cae9', borderWidth: 1, borderDash: [6,4], pointRadius: 0, fill: false },
     ];
-    xLabel = 'False Positive Rate'; yLabel = 'True Positive Rate';
+    xLabel = 'False Positive Rate (wrongly rejected)'; yLabel = 'True Positive Rate (caught defaults)';
   } else if (type === 'pr') {
     datasets = [
       { label: `Logistic (AP=${fmt(DATA.baseline_metrics.avg_precision,3)})`,
@@ -800,7 +1406,7 @@ function renderMainChart(type) {
         data: [{x:0,y:0},{x:1,y:1}],
         borderColor: '#c5cae9', borderWidth: 1, borderDash: [6,4], pointRadius: 0, fill: false },
     ];
-    xLabel = 'Mean Predicted Probability'; yLabel = 'Fraction of Positives';
+    xLabel = 'Predicted Probability'; yLabel = 'Actual Default Rate';
   }
 
   mainChart = new Chart(ctx, {
@@ -834,7 +1440,7 @@ function renderImportanceBars(mode) {
   container.innerHTML = items.map(item => {
     const pct = (item[valKey] / maxVal * 100).toFixed(1);
     return `<div class="hbar-row">
-      <div class="hbar-label" title="${item.feature}">${item.feature}</div>
+      <div class="hbar-label" title="${item.feature}">${rename(item.feature)} ${featureTip(item.feature)}</div>
       <div class="hbar-track"><div class="hbar-fill ${colorClass}" style="width:${pct}%"></div></div>
       <div class="hbar-val">${item[valKey].toFixed(3)}</div>
     </div>`;
@@ -877,15 +1483,23 @@ function renderProbDist() {
 function renderModelComparison() {
   const tbody = document.getElementById('model-comparison-body');
   const metrics = ['accuracy', 'precision', 'recall', 'f1', 'roc_auc', 'avg_precision'];
-  const names = { accuracy: 'Accuracy', precision: 'Precision', recall: 'Recall', f1: 'F1 Score',
-                  roc_auc: 'ROC-AUC', avg_precision: 'Avg Precision' };
+  const names   = { accuracy: 'Accuracy', precision: 'Precision', recall: 'Recall', f1: 'F1 Score',
+                    roc_auc: 'AUC', avg_precision: 'Avg Prec.' };
+  const mTips   = {
+    accuracy:      'Share of all predictions (default + non-default) the model got right.',
+    precision:     'Of borrowers flagged as defaults, how many actually defaulted.',
+    recall:        'Of all actual defaults, how many the model caught.',
+    f1:            'Harmonic mean of Precision and Recall — balances both errors.',
+    roc_auc:       'Area Under ROC Curve — overall ranking quality (1=perfect, 0.5=random).',
+    avg_precision: 'Area under the Precision-Recall curve — useful for imbalanced data.',
+  };
   tbody.innerHTML = metrics.map(m => {
     const b = DATA.baseline_metrics[m];
     const a = DATA.advanced_metrics[m];
     const w = a > b ? 'XGBoost' : b > a ? 'Logistic' : 'Tie';
     const cls = m === 'roc_auc' ? 'bold-row' : '';
     return `<tr class="${cls}">
-      <td>${names[m]}</td><td class="num">${fmt(b,4)}</td><td class="num">${fmt(a,4)}</td>
+      <td>${names[m]} ${tip(mTips[m])}</td><td class="num">${fmt(b,4)}</td><td class="num">${fmt(a,4)}</td>
       <td><span class="badge ${w==='Logistic'?'badge-up':w==='XGBoost'?'badge-neutral':'badge-neutral'}">${w}</span></td>
     </tr>`;
   }).join('');
@@ -928,7 +1542,7 @@ function renderOddsRatios() {
     const cls = item.odds_ratio > 1 ? '' : 'mint';
     const dir = item.odds_ratio > 1 ? '↑ risk' : '↓ risk';
     return `<div class="hbar-row" style="grid-template-columns:130px 1fr 100px;">
-      <div class="hbar-label" title="${item.feature}">${item.feature}</div>
+      <div class="hbar-label" title="${item.feature}">${rename(item.feature)} ${featureTip(item.feature)}</div>
       <div class="hbar-track"><div class="hbar-fill ${cls}" style="width:${pct}%"></div></div>
       <div class="hbar-val" style="font-size:0.72rem;">OR=${item.odds_ratio.toFixed(3)} ${dir}</div>
     </div>`;
@@ -949,7 +1563,7 @@ function renderThresholdChart() {
       datasets: [
         { label: 'Net Profit ($)', data: c.net_profit, borderColor: NAVY, backgroundColor: 'rgba(29,12,96,0.08)',
           borderWidth: 2.5, fill: true, pointRadius: 0, yAxisID: 'y' },
-        { label: 'Default Rate (%)', data: c.default_rate.map(x => x*100), borderColor: RED,
+        { label: 'Def. Rate (%)', data: c.default_rate.map(x => x*100), borderColor: RED,
           borderWidth: 1.5, borderDash: [4,3], pointRadius: 0, fill: false, yAxisID: 'y1' },
       ]
     },
@@ -960,12 +1574,12 @@ function renderThresholdChart() {
         legend: { position: 'bottom', labels: { font: { size: 11, family: 'Inter' }, boxWidth: 14 } },
       },
       scales: {
-        x: { title: { display: true, text: 'Threshold P(default)', font: { size: 11 } },
+        x: { title: { display: true, text: 'Cutoff P(default)', font: { size: 11 } },
              grid: { display: false }, ticks: { maxTicksLimit: 12, font: { size: 10 } } },
         y: { title: { display: true, text: 'Net Profit ($)', font: { size: 11 } },
              position: 'left', grid: { color: '#f0f2fa' }, ticks: { font: { size: 10 },
              callback: v => '$' + (v/1000).toFixed(0) + 'K' } },
-        y1:{ title: { display: true, text: 'Default Rate (%)', font: { size: 11 } },
+        y1:{ title: { display: true, text: 'Def. Rate (%)', font: { size: 11 } },
              position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { size: 10 },
              callback: v => v.toFixed(1) + '%' } },
       }
@@ -1007,7 +1621,7 @@ function renderBorrowerExplanation(who) {
     // Build a centered bar
     const leftPct = isPos ? 50 : (50 - parseFloat(pct));
     return `<div class="borrower-row">
-      <div class="borrower-feature" title="${item.feature}">${item.feature}</div>
+      <div class="borrower-feature" title="${item.feature}">${rename(item.feature)}</div>
       <div class="borrower-bar-track">
         <div class="borrower-bar-mid"></div>
         <div style="position:absolute;top:0;height:100%;border-radius:4px;background:${color};
@@ -1038,7 +1652,7 @@ function renderVarChart() {
   const b = DATA.portfolio.base;
   const s = DATA.portfolio.stress;
 
-  const labels = ['Expected\nLoss', 'VaR 95%', 'VaR 99%'];
+  const labels = ['Exp. Loss', 'VaR 95%', 'VaR 99%'];
   varChart = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -1069,13 +1683,13 @@ function renderStressComparison() {
   const b = DATA.portfolio.base;
   const s = DATA.portfolio.stress;
   const metrics = [
-    ['Default Rate', fmtPct(b.expected_default_rate), fmtPct(s.stressed_default_rate)],
-    ['Interest Income', fmtMoney(b.expected_interest_income), fmtMoney(b.expected_interest_income)],
-    ['Credit Loss', fmtMoney(b.expected_credit_loss), fmtMoney(s.stressed_expected_loss)],
-    ['Net Return', fmtMoneySign(b.expected_net_return), fmtMoneySign(s.stressed_net_return)],
-    ['ROI', (b.expected_roi*100).toFixed(2) + '%', (s.stressed_roi*100).toFixed(2) + '%'],
-    ['VaR (95%)', fmtMoney(b.var_95), fmtMoney(s.stressed_var_95)],
-    ['VaR (99%)', fmtMoney(b.var_99), fmtMoney(s.stressed_var_99)],
+    ['Default Rate'  + tip('Share of approved borrowers expected to default.'), fmtPct(b.expected_default_rate), fmtPct(s.stressed_default_rate)],
+    ['Interest Earned' + tip('Total interest income from performing loans.'), fmtMoney(b.expected_interest_income), fmtMoney(b.expected_interest_income)],
+    ['Losses'        + tip('Expected principal lost from defaulting borrowers.'), fmtMoney(b.expected_credit_loss), fmtMoney(s.stressed_expected_loss)],
+    ['Net Return'    + tip('Interest earned minus credit losses.'), fmtMoneySign(b.expected_net_return), fmtMoneySign(s.stressed_net_return)],
+    ['ROI'           + tip('Return on Investment — net return ÷ total capital.'), (b.expected_roi*100).toFixed(2) + '%', (s.stressed_roi*100).toFixed(2) + '%'],
+    ['VaR 95%'       + tip('Max loss at 95% confidence (only 5% of simulations are worse).'), fmtMoney(b.var_95), fmtMoney(s.stressed_var_95)],
+    ['VaR 99%'       + tip('Max loss at 99% confidence (only 1% of simulations are worse).'), fmtMoney(b.var_99), fmtMoney(s.stressed_var_99)],
   ];
 
   document.getElementById('stress-comparison').innerHTML = `
@@ -1084,7 +1698,7 @@ function renderStressComparison() {
       ${metrics.map(m => `<div class="stress-metric"><span class="label">${m[0]}</span><span class="value">${m[1]}</span></div>`).join('')}
     </div>
     <div class="stress-col">
-      <h4 class="stress">● Stress Scenario (+20% PD)</h4>
+      <h4 class="stress">● Stressed (+20% PD) <span class="info-tip">i<span class="tip-text">Simulates every borrower's default probability increasing by 20%, as in a mild economic downturn.</span></span></h4>
       ${metrics.map(m => `<div class="stress-metric"><span class="label">${m[0]}</span><span class="value">${m[2]}</span></div>`).join('')}
     </div>
   `;
@@ -1140,10 +1754,451 @@ document.getElementById('borrower-toggle').addEventListener('click', e => {
 });
 
 // ═══════════════════════════════════════════════════════════
+// SENSITIVITY TOGGLE (Borrower Simulator page)
+// ═══════════════════════════════════════════════════════════
+document.getElementById('sensitivity-toggle').addEventListener('click', e => {
+  if (!e.target.dataset.field) return;
+  e.currentTarget.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  runSensitivity(e.target.dataset.field);
+});
+
+// ═══════════════════════════════════════════════════════════
+// SLIDER VALUE DISPLAY (Portfolio Simulator page)
+// ═══════════════════════════════════════════════════════════
+const SLIDER_CONFIG = {
+  'ps-size':   { el: 'ps-size-val',   fmt: v => '$' + (v/1e6).toFixed(0) + 'M' },
+  'ps-loan':   { el: 'ps-loan-val',   fmt: v => '$' + Number(v).toLocaleString() },
+  'ps-rate':   { el: 'ps-rate-val',   fmt: v => (v*100).toFixed(1) + '%' },
+  'ps-lgd':    { el: 'ps-lgd-val',    fmt: v => (v*100).toFixed(0) + '%' },
+  'ps-thresh': { el: 'ps-thresh-val', fmt: v => Number(v).toFixed(3) },
+  'ps-stress': { el: 'ps-stress-val', fmt: v => Number(v).toFixed(2) + '×' },
+};
+Object.entries(SLIDER_CONFIG).forEach(([id, cfg]) => {
+  const slider = document.getElementById(id);
+  slider.addEventListener('input', () => {
+    document.getElementById(cfg.el).textContent = cfg.fmt(slider.value);
+  });
+});
+
+// ═══════════════════════════════════════════════════════════
+// BORROWER SIMULATOR
+// ═══════════════════════════════════════════════════════════
+let sensitivityChart = null;
+
+function getBorrowerData() {
+  return {
+    annual_income: parseFloat(document.getElementById('sim-income').value) || 0,
+    loan_amount: parseFloat(document.getElementById('sim-loan').value) || 0,
+    interest_rate: parseFloat(document.getElementById('sim-rate').value) || 0,
+    dti: parseFloat(document.getElementById('sim-dti').value) || 0,
+    employment_length: parseFloat(document.getElementById('sim-emp').value),
+    credit_history_years: parseFloat(document.getElementById('sim-credit').value) || 0,
+    home_ownership: document.getElementById('sim-home').value,
+    purpose: document.getElementById('sim-purpose').value,
+    open_accounts: parseInt(document.getElementById('sim-accts').value) || 0,
+    total_credit_limit: parseFloat(document.getElementById('sim-limit').value) || 0,
+    revol_utilization: parseFloat(document.getElementById('sim-revol').value),
+    inquiries_last_6mo: parseInt(document.getElementById('sim-inq').value) || 0,
+    delinquencies_2yr: parseInt(document.getElementById('sim-delinq').value) || 0,
+    months_since_delinq: null,
+    pub_record: parseInt(document.getElementById('sim-pub').value) || 0,
+  };
+}
+
+async function runBorrowerSim() {
+  const btn = document.getElementById('sim-predict-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Running...';
+
+  try {
+    const data = getBorrowerData();
+    const resp = await fetch('/api/borrower/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const json = await resp.json();
+
+    renderValidation('sim-validation', json.validation || []);
+
+    if (json.prediction) {
+      renderBorrowerResult(json.prediction, json.threshold_used);
+      // Auto-run sensitivity
+      runSensitivity(document.querySelector('#sensitivity-toggle .toggle-btn.active').dataset.field);
+    } else {
+      document.getElementById('sim-result-panel').innerHTML =
+        '<div style="text-align:center;padding:30px;color:#c62828;">Validation errors — fix the red fields above.</div>';
+    }
+  } catch (err) {
+    document.getElementById('sim-result-panel').innerHTML =
+      `<div style="text-align:center;padding:30px;color:#c62828;">Error: ${err.message}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '⚡ Predict Risk';
+  }
+}
+
+function renderBorrowerResult(pred, threshold) {
+  const panel = document.getElementById('sim-result-panel');
+  const prob = pred.probability;
+  const tier = pred.risk_tier;
+  const tierClass = tier === 'LOW' ? 'low' : tier === 'MODERATE' ? 'moderate' : tier === 'HIGH' ? 'high' : 'very-high';
+  const decClass = pred.decision === 'APPROVE' ? 'approve' : 'reject';
+  const panelClass = pred.decision === 'APPROVE' ? '' : (tier === 'MODERATE' ? 'moderate' : 'reject');
+
+  const factorsHtml = pred.risk_factors.map(f => {
+    const dotClass = f.includes('No significant') ? 'green' : (f.includes('Elevated') || f.includes('monitor') ? 'yellow' : 'red');
+    return `<div class="risk-factor-item"><span class="risk-dot ${dotClass}"></span>${f}</div>`;
+  }).join('');
+
+  panel.className = `result-panel ${panelClass} animate-in`;
+  panel.innerHTML = `
+    <div class="result-header">
+      <div>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;">
+          Default Probability
+        </div>
+        <div class="result-pd ${tierClass}">${(prob * 100).toFixed(2)}%</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
+          Risk Tier: <strong style="color:var(--navy);">${tier.replace('_', ' ')}</strong>
+          &nbsp;|&nbsp; Threshold: ${threshold.toFixed(3)}
+        </div>
+      </div>
+      <div class="result-badge ${decClass}">${pred.decision}</div>
+    </div>
+    <div class="risk-factors-list">
+      <div style="font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;">Risk Factors</div>
+      ${factorsHtml}
+    </div>
+  `;
+}
+
+function renderValidation(containerId, issues) {
+  const container = document.getElementById(containerId);
+  if (!issues || issues.length === 0) {
+    container.innerHTML = '';
+    return;
+  }
+  const icons = { error: '⛔', warning: '⚠️', info: 'ℹ️' };
+  container.innerHTML = issues.map(i =>
+    `<div class="alert-item ${i.level}">
+      <span class="alert-icon">${icons[i.level]}</span>
+      <span>${i.msg}</span>
+    </div>`
+  ).join('');
+}
+
+function resetBorrowerForm() {
+  const defaults = { 'sim-income': 65000, 'sim-loan': 15000, 'sim-rate': 12.5, 'sim-dti': 15,
+    'sim-emp': 5, 'sim-credit': 10, 'sim-accts': 8, 'sim-limit': 45000,
+    'sim-revol': 35, 'sim-inq': 1, 'sim-delinq': 0, 'sim-pub': 0 };
+  Object.entries(defaults).forEach(([id, val]) => document.getElementById(id).value = val);
+  document.getElementById('sim-home').value = 'MORTGAGE';
+  document.getElementById('sim-purpose').value = 'debt_consolidation';
+  document.getElementById('sim-validation').innerHTML = '';
+  document.getElementById('sim-result-panel').innerHTML =
+    '<div style="text-align:center;padding:40px 0;color:var(--text-muted);"><div style="font-size:2.5rem;margin-bottom:12px;">🎯</div><div style="font-size:0.95rem;">Click <strong>Predict Risk</strong> to run the model</div></div>';
+}
+
+// ── Sensitivity Sweep ──
+async function runSensitivity(field) {
+  const data = getBorrowerData();
+  const ranges = {
+    dti: { min: 0, max: 80, steps: 30 },
+    interest_rate: { min: 1, max: 35, steps: 30 },
+    loan_amount: { min: 1000, max: 100000, steps: 30 },
+  };
+  const r = ranges[field] || ranges.dti;
+  try {
+    const resp = await fetch('/api/sensitivity/sweep', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        base_borrower: data,
+        field: field,
+        min_val: r.min,
+        max_val: r.max,
+        steps: r.steps,
+      }),
+    });
+    const json = await resp.json();
+    renderSensitivityChart(json.results, field);
+  } catch (err) {
+    console.error('Sensitivity sweep error:', err);
+  }
+}
+
+function renderSensitivityChart(results, field) {
+  if (sensitivityChart) sensitivityChart.destroy();
+  const ctx = document.getElementById('chart-sensitivity').getContext('2d');
+  const labels = results.map(r => field === 'loan_amount' ? '$' + (r.value/1000).toFixed(0) + 'K' : r.value.toFixed(1));
+  const pds = results.map(r => r.pd ? r.pd * 100 : null);
+  const fieldNames = { dti: 'DTI (%)', interest_rate: 'Interest Rate (%)', loan_amount: 'Loan Amount' };
+
+  sensitivityChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Default Probability (%)',
+        data: pds,
+        borderColor: NAVY,
+        backgroundColor: 'rgba(29,12,96,0.08)',
+        borderWidth: 2.5,
+        fill: true,
+        pointRadius: 1.5,
+        pointBackgroundColor: NAVY,
+        tension: 0.3,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+      },
+      scales: {
+        x: { title: { display: true, text: fieldNames[field] || field, font: { size: 11 } },
+             grid: { display: false }, ticks: { maxTicksLimit: 10, font: { size: 10 } } },
+        y: { title: { display: true, text: 'P(Default) %', font: { size: 11 } },
+             grid: { color: '#f0f2fa' }, ticks: { font: { size: 10 } },
+             min: 0 },
+      },
+    },
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// PORTFOLIO SIMULATOR
+// ═══════════════════════════════════════════════════════════
+let stressSweepChart = null;
+
+async function runPortfolioSim() {
+  const btn = document.getElementById('ps-run-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Simulating...';
+
+  const params = {
+    portfolio_size: parseFloat(document.getElementById('ps-size').value),
+    avg_loan: parseFloat(document.getElementById('ps-loan').value),
+    interest_rate: parseFloat(document.getElementById('ps-rate').value),
+    lgd: parseFloat(document.getElementById('ps-lgd').value),
+    threshold: parseFloat(document.getElementById('ps-thresh').value),
+    stress_multiplier: parseFloat(document.getElementById('ps-stress').value),
+  };
+
+  try {
+    // Run both in parallel: portfolio sim + stress sweep
+    const [simResp, sweepResp] = await Promise.all([
+      fetch('/api/portfolio/simulate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(params),
+      }),
+      fetch('/api/stress/sweep', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(params),
+      }),
+    ]);
+    const simJson = await simResp.json();
+    const sweepJson = await sweepResp.json();
+
+    // Render validation/guardrails
+    const allIssues = [
+      ...(simJson.validation || []),
+      ...(simJson.result?.warnings || []),
+    ];
+    renderValidation('ps-validation', simJson.validation || []);
+    renderValidation('ps-guardrails', simJson.result?.warnings || []);
+
+    if (simJson.result && !simJson.result.error) {
+      renderPortfolioSimResult(simJson.result);
+      renderStressSweepChart(sweepJson.sweep);
+    }
+  } catch (err) {
+    document.getElementById('ps-guardrails').innerHTML =
+      `<div class="alert-item error"><span class="alert-icon">⛔</span>${err.message}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '📊 Run Simulation';
+  }
+}
+
+function renderPortfolioSimResult(result) {
+  const base = result.base;
+  const stress = result.stressed;
+  const delta = result.delta;
+
+  // Show KPIs
+  document.getElementById('ps-kpis').style.display = '';
+  document.getElementById('ps-net').textContent = fmtMoneySign(base.net_return);
+  document.getElementById('ps-net').style.color = base.net_return >= 0 ? MINT : RED;
+  document.getElementById('ps-net-stress').textContent = fmtMoneySign(stress.net_return);
+  document.getElementById('ps-net-stress').style.color = stress.net_return >= 0 ? MINT : RED;
+  document.getElementById('ps-roi').textContent = (base.roi * 100).toFixed(2) + '%';
+  document.getElementById('ps-roi').style.color = base.roi >= 0 ? MINT : RED;
+
+  // Show comparison
+  document.getElementById('ps-comparison-card').style.display = '';
+  const metrics = [
+    ['Default Rate', fmtPct(base.default_rate), fmtPct(stress.default_rate)],
+    ['Interest Income', fmtMoney(base.interest_income), fmtMoney(base.interest_income)],
+    ['Exp. Losses', fmtMoney(base.expected_loss), fmtMoney(stress.expected_loss)],
+    ['Net Return', fmtMoneySign(base.net_return), fmtMoneySign(stress.net_return)],
+    ['ROI', (base.roi*100).toFixed(2) + '%', (stress.roi*100).toFixed(2) + '%'],
+    ['VaR 95%', fmtMoney(base.var_95), fmtMoney(stress.var_95)],
+    ['VaR 99%', fmtMoney(base.var_99), fmtMoney(stress.var_99)],
+  ];
+
+  document.getElementById('ps-comparison').innerHTML = `
+    <div class="stress-col">
+      <h4 class="base">● Base Case</h4>
+      ${metrics.map(m => `<div class="stress-metric"><span class="label">${m[0]}</span><span class="value">${m[1]}</span></div>`).join('')}
+    </div>
+    <div class="stress-col">
+      <h4 class="stress">● Stressed (${result.stress_multiplier}×)</h4>
+      ${metrics.map(m => `<div class="stress-metric"><span class="label">${m[0]}</span><span class="value">${m[2]}</span></div>`).join('')}
+    </div>
+  `;
+}
+
+function renderStressSweepChart(sweep) {
+  if (stressSweepChart) stressSweepChart.destroy();
+  document.getElementById('ps-sweep-card').style.display = '';
+  const ctx = document.getElementById('chart-stress-sweep').getContext('2d');
+
+  stressSweepChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: sweep.map(s => s.multiplier.toFixed(1) + '×'),
+      datasets: [
+        {
+          label: 'Net Return ($)',
+          data: sweep.map(s => s.net_return),
+          borderColor: NAVY,
+          backgroundColor: 'rgba(29,12,96,0.06)',
+          borderWidth: 2.5,
+          fill: true,
+          pointRadius: 3,
+          pointBackgroundColor: NAVY,
+          yAxisID: 'y',
+        },
+        {
+          label: 'Exp. Loss ($)',
+          data: sweep.map(s => s.expected_loss),
+          borderColor: RED,
+          borderWidth: 2,
+          borderDash: [5, 3],
+          pointRadius: 2,
+          fill: false,
+          yAxisID: 'y',
+        },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11, family: 'Inter' }, boxWidth: 14 } },
+      },
+      scales: {
+        x: { title: { display: true, text: 'Stress Multiplier', font: { size: 11 } },
+             grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: { title: { display: true, text: 'Dollar Amount ($)', font: { size: 11 } },
+             grid: { color: '#f0f2fa' },
+             ticks: { font: { size: 10 }, callback: v => '$' + (v/1e6).toFixed(2) + 'M' } },
+      },
+    },
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// DEMO MODE
+// ═══════════════════════════════════════════════════════════
+let demoFIChart = null;
+
+async function loadDemoData() {
+  try {
+    const resp = await fetch('/api/demo/model-info');
+    const info = await resp.json();
+    renderDemoMode(info);
+  } catch (err) {
+    console.error('Demo mode load error:', err);
+  }
+}
+
+function renderDemoMode(info) {
+  // KPIs
+  document.getElementById('demo-auc').textContent = info.roc_auc.toFixed(4);
+  document.getElementById('demo-brier').textContent = info.brier_score.toFixed(4);
+  document.getElementById('demo-ntest').textContent = info.n_test.toLocaleString();
+
+  // Confusion Matrix
+  const cm = info.confusion_matrix;
+  const cells = document.querySelectorAll('#demo-cm .cm-val');
+  cells[0].textContent = cm.tn.toLocaleString();
+  cells[1].textContent = cm.fp.toLocaleString();
+  cells[2].textContent = cm.fn.toLocaleString();
+  cells[3].textContent = cm.tp.toLocaleString();
+
+  const total = cm.tn + cm.fp + cm.fn + cm.tp;
+  const accuracy = ((cm.tn + cm.tp) / total * 100).toFixed(1);
+  const precision = (cm.tp / (cm.tp + cm.fp) * 100).toFixed(1);
+  const recall = (cm.tp / (cm.tp + cm.fn) * 100).toFixed(1);
+  document.getElementById('demo-cm-insight').innerHTML = `
+    <p class="insight-text" style="margin-bottom:8px;">At threshold <strong>${info.threshold.toFixed(3)}</strong>:</p>
+    <p class="insight-text" style="margin-bottom:4px;">• Accuracy: <strong>${accuracy}%</strong></p>
+    <p class="insight-text" style="margin-bottom:4px;">• Precision: <strong>${precision}%</strong> (of predicted defaults, how many actually defaulted)</p>
+    <p class="insight-text" style="margin-bottom:4px;">• Recall: <strong>${recall}%</strong> (of actual defaults, how many were caught)</p>
+    <p class="insight-text" style="margin-top:10px;"><strong>${cm.fn}</strong> defaults were missed (false negatives) — these borrowers defaulted but were predicted safe.</p>
+  `;
+
+  // Feature Importance Chart
+  renderDemoFI(info.feature_importance);
+}
+
+function renderDemoFI(features) {
+  if (demoFIChart) demoFIChart.destroy();
+  const ctx = document.getElementById('chart-demo-fi').getContext('2d');
+  const top12 = features.slice(0, 12);
+
+  demoFIChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: top12.map(f => rename(f.feature)),
+      datasets: [{
+        data: top12.map(f => f.importance),
+        backgroundColor: top12.map((_, i) => i < 3 ? NAVY : (i < 6 ? 'rgba(29,12,96,0.5)' : 'rgba(29,12,96,0.25)')),
+        borderRadius: 6,
+      }],
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { title: { display: true, text: 'Importance', font: { size: 11 } },
+             grid: { color: '#f0f2fa' }, ticks: { font: { size: 10 } } },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      },
+    },
+  });
+}
+
+// ── Collapsible Panels ──
+function toggleCollapsible(header) {
+  header.classList.toggle('open');
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════════
 Chart.defaults.font.family = 'Inter';
 loadData();
+loadDemoData();
 </script>
 </body>
 </html>
